@@ -1,16 +1,15 @@
-Иванова Анастасия, ник на каггле: astavia
+# VK MARCO
 
-Score: 0.62439
+Финальное решение — предобученная BAAI/bge-reranker-v2-m3 без дообучения.
+Вход: запрос + заголовок и текст документа, максимум 512 токенов.
 
-Лучшие гиперпараметры:
+- Dev nDCG@10: 0.66928
+- Kaggle Public: 0.66053
+- Ник Kaggle: astavia
 
-CatBoostRanker на всех исходных признаках.
+Запуск: открыть project_bge_only.ipynb в Google Colab с GPU,
+авторизоваться в Kaggle и выполнить ячейки последовательно.
+Данные и веса скачиваются автоматически. Результат — submission.csv.
 
-- loss_function: YetiRank
-- iterations: 981
-- depth: 6
-- learning_rate: 0.05
-- random_seed: 42
-- thread_count: 6
-
-Остальные параметры — по умолчанию.
+На Tesla T4 расчёт dev и test занимает около часа без скачивания
+и подготовки данных.
